@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نقشه راه قرآن نوری | Noori Quran Roadmap</title>
+<meta name="description" content="نقشه راه ختم و یادگیری قرآن کریم — نکسورا نوری | Nexura Noori">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d1321;
+    --bg2:#141b2e;
+    --card:#1a2238;
+    --gold:#d4af37;
+    --gold-soft:#e8c96a;
+    --teal:#2dd4bf;
+    --text:#e8eaf2;
+    --muted:#9aa3b8;
+    --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Vazirmatn',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.9;
+  }
+  .arabic{font-family:'Amiri',serif}
+
+  /* ---------- Header ---------- */
+  header{
+    position:relative;
+    text-align:center;
+    padding:72px 20px 56px;
+    background:
+      radial-gradient(ellipse 60% 45% at 50% 0%, rgba(212,175,55,.16), transparent),
+      linear-gradient(180deg, #10182b 0%, var(--bg) 100%);
+    border-bottom:1px solid rgba(212,175,55,.25);
+    overflow:hidden;
+  }
+  header::before{
+    content:"﷽";
+    display:block;
+    font-family:'Amiri',serif;
+    font-size:2.4rem;
+    color:var(--gold);
+    margin-bottom:18px;
+  }
+  header h1{
+    font-size:clamp(1.7rem, 4.5vw, 2.8rem);
+    font-weight:800;
+    background:linear-gradient(90deg, var(--gold-soft), #fff, var(--gold-soft));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  header .subtitle{color:var(--muted);margin-top:10px;font-size:1.05rem}
+  header .brand{
+    display:inline-block;
+    margin-top:22px;
+    padding:8px 22px;
+    border:1px solid rgba(212,175,55,.45);
+    border-radius:999px;
+    color:var(--gold-soft);
+    font-size:.95rem;
+    letter-spacing:.3px;
+  }
+
+  main{max-width:1050px;margin:0 auto;padding:40px 18px 80px}
+  section{margin-bottom:64px}
+  h2{
+    font-size:1.5rem;
+    color:var(--gold-soft);
+    margin-bottom:8px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  h2::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg, rgba(212,175,55,.5), transparent);
+  }
+  .section-desc{color:var(--muted);margin-bottom:26px;font-size:.98rem}
+
+  /* ---------- Ayah banner ---------- */
+  .ayah{
+    background:linear-gradient(135deg, rgba(212,175,55,.10), rgba(45,212,191,.07));
+    border:1px solid rgba(212,175,55,.30);
+    border-radius:var(--radius);
+    padding:30px 26px;
+    text-align:center;
+  }
+  .ayah .ar{font-size:1.7rem;color:#fff;margin-bottom:12px}
+  .ayah .fa{color:var(--muted);font-size:1rem}
+
+  /* ---------- Stages (roadmap) ---------- */
+  .stages{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .stage{
+    background:var(--card);
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:var(--radius);
+    padding:24px 20px;
+    position:relative;
+    transition:transform .25s, border-color .25s;
+  }
+  .stage:hover{transform:translateY(-4px);border-color:rgba(212,175,55,.5)}
+  .stage .num{
+    width:44px;height:44px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--gold), #a8842a);
+    color:#10182b;font-weight:800;font-size:1.15rem;
+    margin-bottom:14px;
+  }
+  .stage h3{font-size:1.08rem;margin-bottom:6px}
+  .stage p{color:var(--muted);font-size:.92rem}
+
+  /* ---------- Progress ---------- */
+  .progress-wrap{
+    background:var(--card);
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:var(--radius);
+    padding:22px 24px;
+    margin-bottom:26px;
+    display:flex;flex-wrap:wrap;align-items:center;gap:18px;
+  }
+  .progress-info{flex:1;min-width:200px}
+  .progress-info b{color:var(--gold-soft);font-size:1.25rem}
+  .bar{
+    flex:2;min-width:220px;
+    height:14px;border-radius:99px;
+    background:#0c1220;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .bar > div{
+    height:100%;width:0%;
+    background:linear-gradient(90deg, var(--gold), var(--teal));
+    border-radius:99px;
+    transition:width .5s ease;
+  }
+  .reset-btn{
+    background:none;border:1px solid rgba(255,255,255,.2);
+    color:var(--muted);border-radius:10px;
+    padding:8px 16px;cursor:pointer;font-family:inherit;font-size:.85rem;
+    transition:.2s;
+  }
+  .reset-btn:hover{border-color:#e05c5c;color:#e05c5c}
+
+  /* ---------- Juz grid ---------- */
+  .juz-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
+  .juz{
+    background:var(--card);
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:14px;
+    padding:16px 16px 14px;
+    cursor:pointer;
+    user-select:none;
+    transition:border-color .2s, background .2s, transform .15s;
+    position:relative;
+  }
+  .juz:hover{transform:translateY(-2px);border-color:rgba(212,175,55,.45)}
+  .juz .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .juz .jnum{
+    font-size:.78rem;color:var(--muted);
+    border:1px solid rgba(255,255,255,.12);
+    padding:2px 10px;border-radius:99px;
+  }
+  .juz .check{
+    width:22px;height:22px;border-radius:50%;
+    border:2px solid rgba(255,255,255,.25);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.75rem;color:transparent;
+    transition:.2s;
+  }
+  .juz .jname{font-family:'Amiri',serif;font-size:1.25rem;color:#fff}
+  .juz .jrange{font-size:.8rem;color:var(--muted);margin-top:2px}
+  .juz.done{background:linear-gradient(135deg, rgba(45,212,191,.10), rgba(212,175,55,.08));border-color:rgba(45,212,191,.55)}
+  .juz.done .check{background:var(--teal);border-color:var(--teal);color:#0d1321}
+  .juz.done .jname{color:var(--teal)}
+
+  /* ---------- Tips ---------- */
+  .tips{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .tip{
+    background:var(--card);
+    border:1px solid rgba(255,255,255,.07);
+    border-right:3px solid var(--gold);
+    border-radius:12px;
+    padding:18px 20px;
+    font-size:.95rem;
+    color:var(--text);
+  }
+  .tip b{color:var(--gold-soft)}
+
+  footer{
+    text-align:center;
+    padding:34px 20px;
+    border-top:1px solid rgba(212,175,55,.2);
+    color:var(--muted);
+    font-size:.9rem;
+  }
+  footer .fbrand{color:var(--gold-soft)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>نقشه راه قرآن نوری</h1>
+  <div class="subtitle">Noori Quran Roadmap — مسیر گام‌به‌گام تلاوت و ختم قرآن کریم</div>
+  <div class="brand">✨ Nexura Noori | نکسورا نوری ✨</div>
+</header>
+
+<main>
+
+  <!-- Ayah -->
+  <section>
+    <div class="ayah">
+      <div class="ar arabic">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</div>
+      <div class="fa">«و قرآن را با ترتیل (شمرده و آرام) بخوان» — سوره مزمل، آیه ۴</div>
+    </div>
+  </section>
+
+  <!-- Stages -->
+  <section>
+    <h2>🗺️ مراحل نقشه راه</h2>
+    <p class="section-desc">مسیر پیشنهادی در چهار مرحله، از آغاز تا انس دائمی با قرآن کریم.</p>
+    <div class="stages">
+      <div class="stage">
+        <div class="num">۱</div>
+        <h3>روخوانی و قرائت</h3>
+        <p>آشنایی با حروف، حرکات و روان‌خوانی آیات به‌صورت صحیح.</p>
+      </div>
+      <div class="stage">
+        <div class="num">۲</div>
+        <h3>تجوید</h3>
+        <p>یادگیری قواعد تجوید: مخارج حروف، مد، غنّه و احکام نون ساکن.</p>
+      </div>
+      <div class="stage">
+        <div class="num">۳</div>
+        <h3>ختم قرآن</h3>
+        <p>تلاوت منظم روزانه — با یک جزء در روز، ختم در ۳۰ روز کامل می‌شود.</p>
+      </div>
+      <div class="stage">
+        <div class="num">۴</div>
+        <h3>تدبر و حفظ</h3>
+        <p>تفکر در معانی آیات و حفظ سوره‌های منتخب برای انس همیشگی.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tracker -->
+  <section>
+    <h2>📖 پیگیری ختم قرآن — ۳۰ جزء</h2>
+    <p class="section-desc">روی هر جزء که تلاوت کردید کلیک کنید؛ پیشرفت شما به‌صورت خودکار در همین مرورگر ذخیره می‌شود.</p>
+
+    <div class="progress-wrap">
+      <div class="progress-info">پیشرفت شما: <b id="pcount">۰</b> از ۳۰ جزء (<b id="ppercent">۰٪</b>)</div>
+      <div class="bar"><div id="pbar"></div></div>
+      <button class="reset-btn" id="resetBtn">شروع دوباره</button>
+    </div>
+
+    <div class="juz-grid" id="juzGrid"></div>
+  </section>
+
+  <!-- Tips -->
+  <section>
+    <h2>💡 توصیه‌های مسیر</h2>
+    <div class="tips">
+      <div class="tip"><b>زمان ثابت:</b> هر روز در یک زمان مشخص (مثلاً بعد از نماز صبح) تلاوت کنید تا عادت پایدار شود.</div>
+      <div class="tip"><b>کیفیت بر کمیت:</b> اگر روزی فرصت کم بود، حتی یک صفحه با تدبر بهتر از ترک کامل است.</div>
+      <div class="tip"><b>ترجمه بخوانید:</b> در کنار تلاوت، ترجمه دری/فارسی آیات را مرور کنید تا پیوند قلبی عمیق‌تر شود.</div>
+      <div class="tip"><b>استمرار:</b> پیامبر ﷺ فرمودند بهترین اعمال، پیوسته‌ترین آن‌هاست، هرچند اندک باشد.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  ساخته شده با 💛 توسط <span class="fbrand">Nexura Noori | نکسورا نوری</span>
+  <br>Automation • Innovation • Light — اتوماسیون • نوآوری • نور
+</footer>
+
+<script>
+const JUZ = [
+  ["الم","الفاتحه ۱ – بقره ۱۴۱"],
+  ["سَيَقُولُ","بقره ۱۴۲ – ۲۵۲"],
+  ["تِلْكَ الرُّسُلُ","بقره ۲۵۳ – آل‌عمران ۹۲"],
+  ["لَنْ تَنَالُوا","آل‌عمران ۹۳ – نساء ۲۳"],
+  ["وَالْمُحْصَنَاتُ","نساء ۲۴ – ۱۴۷"],
+  ["لَا يُحِبُّ اللهُ","نساء ۱۴۸ – مائده ۸۱"],
+  ["وَإِذَا سَمِعُوا","مائده ۸۲ – انعام ۱۱۰"],
+  ["وَلَوْ أَنَّنَا","انعام ۱۱۱ – اعراف ۸۷"],
+  ["قَالَ الْمَلَأُ","اعراف ۸۸ – انفال ۴۰"],
+  ["وَاعْلَمُوا","انفال ۴۱ – توبه ۹۲"],
+  ["يَعْتَذِرُونَ","توبه ۹۳ – هود ۵"],
+  ["وَمَا مِنْ دَابَّةٍ","هود ۶ – یوسف ۵۲"],
+  ["وَمَا أُبَرِّئُ","یوسف ۵۳ – ابراهیم ۵۲"],
+  ["رُبَمَا","حجر ۱ – نحل ۱۲۸"],
+  ["سُبْحَانَ الَّذِي","اسراء ۱ – کهف ۷۴"],
+  ["قَالَ أَلَمْ","کهف ۷۵ – طه ۱۳۵"],
+  ["اقْتَرَبَ لِلنَّاسِ","انبیاء ۱ – حج ۷۸"],
+  ["قَدْ أَفْلَحَ","مؤمنون ۱ – فرقان ۲۰"],
+  ["وَقَالَ الَّذِينَ","فرقان ۲۱ – نمل ۵۵"],
+  ["أَمَّنْ خَلَقَ","نمل ۵۶ – عنکبوت ۴۵"],
+  ["اتْلُ مَا أُوحِيَ","عنکبوت ۴۶ – احزاب ۳۰"],
+  ["وَمَنْ يَقْنُتْ","احزاب ۳۱ – یس ۲۷"],
+  ["وَمَا لِيَ","یس ۲۸ – زمر ۳۱"],
+  ["فَمَنْ أَظْلَمُ","زمر ۳۲ – فصلت ۴۶"],
+  ["إِلَيْهِ يُرَدُّ","فصلت ۴۷ – جاثیه ۳۷"],
+  ["حم","احقاف ۱ – ذاریات ۳۰"],
+  ["قَالَ فَمَا خَطْبُكُمْ","ذاریات ۳۱ – حدید ۲۹"],
+  ["قَدْ سَمِعَ اللهُ","مجادله ۱ – تحریم ۱۲"],
+  ["تَبَارَكَ الَّذِي","ملک ۱ – مرسلات ۵۰"],
+  ["عَمَّ","نبأ ۱ – ناس ۶"]
+];
+
+const KEY = "noori-quran-progress";
+const faDigits = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+
+let done = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+
+const grid = document.getElementById("juzGrid");
+JUZ.forEach((j, i) => {
+  const el = document.createElement("div");
+  el.className = "juz" + (done.has(i) ? " done" : "");
+  el.innerHTML = `
+    <div class="top">
+      <span class="jnum">جزء ${faDigits(i+1)}</span>
+      <span class="check">✓</span>
+    </div>
+    <div class="jname arabic">${j[0]}</div>
+    <div class="jrange">${j[1]}</div>`;
+  el.addEventListener("click", () => {
+    done.has(i) ? done.delete(i) : done.add(i);
+    el.classList.toggle("done");
+    save();
+  });
+  grid.appendChild(el);
+});
+
+function save(){
+  localStorage.setItem(KEY, JSON.stringify([...done]));
+  render();
+}
+function render(){
+  const c = done.size, p = Math.round(c/30*100);
+  document.getElementById("pcount").textContent = faDigits(c);
+  document.getElementById("ppercent").textContent = faDigits(p) + "٪";
+  document.getElementById("pbar").style.width = p + "%";
+}
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if(confirm("آیا مطمئن هستید که می‌خواهید پیشرفت خود را پاک کنید؟")){
+    done.clear();
+    document.querySelectorAll(".juz").forEach(e => e.classList.remove("done"));
+    save();
+  }
+});
+render();
+</script>
+
+</body>
+</html>
